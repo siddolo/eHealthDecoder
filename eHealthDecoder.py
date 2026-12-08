@@ -12,7 +12,9 @@ import json
 from base45 import b45decode, b45encode
 from cose.messages import Enc0Message, CoseMessage
 
-[QrCodeData] = sys.argv[1:]
+if len(sys.argv) != 2:
+    sys.exit('Usage: eHealthDecoder.py <QR CODE DATA>\nPass exactly one argument: the full payload printed by the QR code, e.g. "HC1:...".')
+QrCodeData = sys.argv[1]
 HealthCertificateVersion = QrCodeData[2]
 Base45EncodedData = QrCodeData[4:]
 ZlibCompressedData = b45decode(Base45EncodedData)
